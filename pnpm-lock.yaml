@@ -33,7 +33,13 @@ importers:
         specifier: ^4.0.0
         version: 4.1.5(@types/node@24.12.2)(happy-dom@18.0.1)(vite@8.0.10(@types/node@24.12.2)(sass@1.99.0))
 
-  projects/00000000-sample: {}
+  packages/shared: {}
+
+  projects/00000000-sample:
+    dependencies:
+      '@packages/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
 
 packages:
 

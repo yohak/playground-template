@@ -3,5 +3,15 @@ _memo.md
 
 node_modules/
 dist/
-.DS_Store
 
+# Logs and local artifacts
+*.log
+.env
+.env.*
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo

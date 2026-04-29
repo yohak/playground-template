@@ -1,4 +1,4 @@
-import { createMessage, renderSketch } from "./main";
+import { createMessage, renderSketch } from "@/main";
 
 describe("createMessage", () => {
   it("returns a sketch label", () => {

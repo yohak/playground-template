@@ -1,7 +1,8 @@
+import { formatSketchTitle } from "@packages/shared";
 import "./styles.scss";
 
 export function createMessage(name: string): string {
-  return `Sketch: ${name}`;
+  return formatSketchTitle(name);
 }
 
 export function renderSketch(root: HTMLElement, title: string): void {

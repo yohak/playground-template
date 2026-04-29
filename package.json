@@ -9,11 +9,11 @@
     "dev:gallery": "vite --host 127.0.0.1",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "oxlint src projects templates vite.config.ts vitest.config.ts",
-    "lint:fix": "oxlint src projects templates vite.config.ts vitest.config.ts --fix",
-    "fmt": "oxfmt . --write",
+    "lint": "oxlint src projects packages templates vite.config.ts vitest.config.ts",
+    "lint:fix": "oxlint src projects packages templates vite.config.ts vitest.config.ts --fix",
+    "fmt": "oxfmt .",
     "fmt:check": "oxfmt . --check",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && pnpm --filter '@projects/*' exec tsc --noEmit && tsc --noEmit -p templates/vanilla/tsconfig.json"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

@@ -1,32 +1,35 @@
-# Vite 8 Playground Boilerplate
+# Vite 8 Playgroundボイラープレート
 
-A copy-ready monorepo starter for making lots of small Vite sketches before a project becomes formal.
+正式なプロジェクトにする前のスケッチを大量に作るための、コピーして使うVite 8 monorepoスターターです。
 
-## Start A New Playground
+## 新しいPlaygroundを始める
 
-Copy this repository into a new repo, then ask Codex to use `skills/init-playground/SKILL.md`.
+このリポジトリを新しいリポジトリへコピーしてから、Codexに `skills/init-playground/SKILL.md` を使うよう依頼してください。
 
-The init skill renames the package, updates this README, and helps decide whether to keep or remove the sample project.
+初期化Skillは、package名、このREADME、サンプルプロジェクトを残すかどうかを整えます。
 
-## Create A Sketch
+## スケッチを作る
 
-Ask Codex to use `skills/create-project/SKILL.md`.
+Codexに `skills/create-project/SKILL.md` を使うよう依頼してください。
 
-New sketches are copied from `templates/vanilla` into `projects/YYYYMMDD-slug`, added to `projects.manifest.json`, and built to `dist/projects/YYYYMMDD-slug/`.
+新しいスケッチは `templates/vanilla` から `projects/YYYYMMDD-slug` へコピーされ、`projects.manifest.json` に追加されます。build結果は `dist/projects/YYYYMMDD-slug/` に出力されます。
 
-## Commands
+共通ライブラリの方針は [docs/shared-libraries.md](./docs/shared-libraries.md) を参照してください。
+
+## コマンド
 
 ```sh
 pnpm install
 pnpm dev:gallery
 pnpm test
+pnpm --filter @projects/00000000-sample test
 pnpm lint
 pnpm fmt:check
 pnpm typecheck
 pnpm build
 ```
 
-## Stack
+## 技術スタック
 
 - Vite 8
 - pnpm workspace
@@ -35,4 +38,4 @@ pnpm build
 - Vitest with happy-dom
 - Oxlint and Oxfmt
 
-React and Astro are intentionally not part of the baseline. Add them only to projects that need them.
+ReactとAstroは初期構成には含めていません。必要になったプロジェクトにだけ追加してください。

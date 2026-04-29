@@ -1,0 +1,53 @@
+# 開発ガイド
+
+## この文書の役割
+
+この文書では、日常的なコマンド実行と検証の運用ルールを定める。
+
+## 開発環境
+
+- Node.jsとpnpmの実行環境は `mise.toml` を基準に管理する。
+- 初回セットアップでは `mise install` を実行する。
+- 依存関係のインストールは `mise exec -- pnpm install` を利用する。
+- ターミナルで `mise activate` を済ませていれば `pnpm ...` だけでも実行できる。
+- AIエージェント、クラウド、CIでは、シェル初期化に依存しない `mise exec -- pnpm ...` を優先する。
+
+この文書では、簡潔さのため、以降のコマンド例を `pnpm ...` と表記する。必要に応じて `mise exec -- pnpm ...` に読み替える。
+
+## 日常的に使うコマンド
+
+- `pnpm dev:gallery`: project一覧のgalleryを起動する。
+- `pnpm --filter @projects/<project-name> dev`: 個別projectを起動する。
+- `pnpm test`: すべてのprojectの `.spec.ts` を実行する。
+- `pnpm --filter @projects/<project-name> test`: 個別projectのテストだけを実行する。
+- `pnpm lint`: Oxlintを実行する。
+- `pnpm fmt`: Oxfmtで整形する。
+- `pnpm fmt:check`: Oxfmtの整形確認を実行する。
+- `pnpm typecheck`: TypeScriptの型チェックを実行する。
+- `pnpm build`: galleryとすべてのprojectをbuildする。
+
+## 品質ツール
+
+このリポジトリでは、Oxcを標準のlint/formatツールとして使う。
+
+- lint: `oxlint`
+- format: `oxfmt`
+- test: `vitest`
+- DOM stub: `happy-dom`
+
+## 検証方針
+
+- 変更内容に応じて、必要な検証だけを実行する。
+- 実行した検証と、あえて省略した検証の理由を完了報告で共有する。
+- project単位の変更では、まず `pnpm --filter @projects/<project-name> test` を使って狭く検証する。
+- shared config、template、gallery、`packages/*` を変更した場合は `pnpm test` と `pnpm build` も実行する。
+
+## 完了条件
+
+タスク完了時には、少なくとも次を満たす。
+
+- 依頼された変更が反映されている。
+- 変更内容に見合った検証が完了している。
+- 関連するREADME、Skill、templateの更新が必要なら反映されている。
+- 新しいprojectを追加した場合、`projects.manifest.json` とproject個別のtest scriptが更新されている。
+- 共通ライブラリを追加または変更した場合、利用するprojectの依存関係とテストが更新されている。
