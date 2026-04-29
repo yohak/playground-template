@@ -36,7 +36,7 @@ hookは自動ではinstallしない。使う場合は明示的に設定する。
 pnpm hook:install
 ```
 
-コピー直後の初期化では、 `init-playground` Skillがhookを有効にするか確認し、希望された場合だけ `pnpm hook:install` を実行する。
+コピー直後の初期化では、 `init-playground` workflowがhookを有効にするか確認し、希望された場合だけ `pnpm hook:install` を実行する。
 
 ## 手動実行
 

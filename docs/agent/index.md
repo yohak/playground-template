@@ -1,0 +1,21 @@
+# Agent Docs
+
+このディレクトリは、エージェントが必要なときに最小限だけ読むための文書を置く。
+
+## 場面別に読むもの
+
+- コマンドを実行する前に [command-policy.md](./command-policy.md) を読む。
+- 使うコマンドを探すときは [commands.md](./commands.md) を読む。
+- 完了前には [verification.md](./verification.md) を読む。
+- 定型作業を行うときは [workflows/](./workflows/README.md) から該当するworkflowを読む。
+
+## 人間も読む文書
+
+次の文書は、エージェント専用ではなく人間も読む運用文書として扱う。
+
+- [Git hookの方針](../git-hooks.md)
+- [共通ライブラリ方針](../shared-libraries.md)
+
+## 追加方針
+
+汎用的な開発ガイドは作らない。新しい情報を追加するときは、読み手と場面がはっきりした小さな文書に分ける。

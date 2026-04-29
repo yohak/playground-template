@@ -1,11 +1,8 @@
----
-name: create-playground-project
-description: このボイラープレートで新しいVite playground projectを作る。templates/vanillaをprojects/YYYYMMDD-slugにコピーし、メタデータと軽い.spec.tsテストを整える。
----
+# Playground Project作成 workflow
 
-# Playground Project作成
+このworkflowは、このボイラープレートから作ったリポジトリに新しいスケッチ、つまりprojectを追加するときに使う。
 
-このSkillは、このボイラープレートから作ったリポジトリに新しいスケッチ（project）を追加するときに使う。
+作業前に [コマンド実行方針](../command-policy.md) を読む。完了前には [検証方針](../verification.md) を確認する。
 
 ## 手順
 
@@ -30,16 +27,9 @@ description: このボイラープレートで新しいVite playground project�
    - `src/main.spec.ts` に最低限のspecを追加または維持する。
    - rootのVitestは `happy-dom` で動くため、DOM assertionも気軽に使う。
 7. 複数projectで使う処理は、project内に増やし続けず `packages/shared` への切り出しを検討する。
+   - 詳しい方針は [共通ライブラリ方針](../../shared-libraries.md) を参照する。
 8. 実行できる場合は、`mise exec -- pnpm fmt`, `mise exec -- pnpm test`, `mise exec -- pnpm --filter @projects/YYYYMMDD-slug test`, `mise exec -- pnpm build` を実行する。
 
 ## Frameworkメモ
 
 標準テンプレートはVanilla TypeScript + Sass。ReactやAstroをproject単位で後から追加する場合でも、ユーザーが明示しない限りボイラープレートのbaselineには追加しない。
-
-## 共通ライブラリメモ
-
-最初はproject内に置く。2つ以上のprojectで繰り返し使う処理は `packages/shared` に切り出す。まとまった用途を持つようになったら、`packages/canvas` や `packages/motion` のようにdomain packageとして分ける。
-
-## コマンド実行メモ
-
-このリポジトリは `mise.toml` を基準にNode.jsとpnpmを管理する。AIエージェント・クラウド・CIでは、シェル初期化に依存しない `mise exec -- pnpm ...` を優先する。

@@ -1,11 +1,8 @@
----
-name: init-playground
-description: コピー直後のVite playgroundボイラープレートを初期化する。package metadata、READMEの名前、sample projectを残すかどうかを整える。
----
+# Playground 初期化 workflow
 
-# Playground 初期化
+このworkflowは、ボイラープレートを新しいリポジトリへコピーした直後に使う。
 
-このSkillは、ボイラープレートを新しいリポジトリへコピーした直後に使う。
+作業前に [コマンド実行方針](../command-policy.md) を読む。完了前には [検証方針](../verification.md) を確認する。
 
 ## 手順
 
@@ -23,13 +20,10 @@ description: コピー直後のVite playgroundボイラープレートを初期�
 6. git hookを有効にするかユーザーに確認する。
    - 有効にする場合は `pnpm hook:install` を実行する。
    - 有効にしない場合は、後から `pnpm hook:install` で設定できることを伝える。
+   - hookの詳しい方針は [Git hookの方針](../../git-hooks.md) を参照する。
 7. ユーザーが明示しない限り、git remote設定やcommit作成は行わない。
 8. 実行できる場合は、`mise exec -- pnpm fmt`, `mise exec -- pnpm test`, `mise exec -- pnpm build` を実行する。
 
 ## Project作成
 
-初期化後にスケッチを追加するときは、`create-playground-project` Skillを使って `projects/YYYYMMDD-slug` に追加する。
-
-## コマンド実行メモ
-
-このリポジトリは `mise.toml` を基準にNode.jsとpnpmを管理する。AIエージェント・クラウド・CIでは、シェル初期化に依存しない `mise exec -- pnpm ...` を優先する。
+初期化後にスケッチを追加するときは、[create-project workflow](./create-project.md) を使って `projects/YYYYMMDD-slug` に追加する。

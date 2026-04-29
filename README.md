@@ -4,13 +4,13 @@
 
 ## 新しいPlaygroundを始める
 
-このリポジトリを新しいリポジトリへコピーしてから、Codexに `skills/init-playground/SKILL.md` を使うよう依頼してください。
+このリポジトリを新しいリポジトリへコピーしてから、Codexに `docs/agent/workflows/init-playground.md` を読むよう依頼してください。
 
-初期化Skillは、package名、このREADME、サンプルプロジェクトを残すかどうかを整えます。
+初期化workflowは、package名、このREADME、サンプルプロジェクトを残すかどうかを整えます。
 
 ## スケッチを作る
 
-Codexに `skills/create-project/SKILL.md` を使うよう依頼してください。
+Codexに `docs/agent/workflows/create-project.md` を読むよう依頼してください。
 
 新しいスケッチは `templates/vanilla` から `projects/YYYYMMDD-slug` へコピーされ、`projects.manifest.json` に追加されます。build結果は `dist/projects/YYYYMMDD-slug/` に出力されます。
 
