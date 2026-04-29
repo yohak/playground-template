@@ -14,6 +14,12 @@
 
 この文書では、簡潔さのため、以降のコマンド例を `pnpm ...` と表記する。必要に応じて `mise exec -- pnpm ...` に読み替える。
 
+## コマンド実行の前提
+
+- ターミナル操作は、人間が普段実行する自然なコマンドを前提にする。
+- `--store-dir` は使用禁止。CIキャッシュや権限問題など、明確な必要がある場合のみ、理由を説明して事前に相談する。
+- `CI=true` は原則使用禁止。CI環境の再現が必要な場合のみ、理由を説明して事前に相談する。
+
 ## 日常的に使うコマンド
 
 - `pnpm dev:gallery`: project一覧のgalleryを起動する。
@@ -21,6 +27,7 @@
 - `pnpm test`: すべてのprojectの `.spec.ts` を実行する。
 - `pnpm --filter @projects/<project-name> test`: 個別projectのテストだけを実行する。
 - `pnpm lint`: Oxlintを実行する。
+- `pnpm lint:styles`: StylelintでCSS/SCSSを検証する。
 - `pnpm fmt`: Oxfmtで整形する。
 - `pnpm fmt:check`: Oxfmtの整形確認を実行する。
 - `pnpm typecheck`: TypeScriptの型チェックを実行する。
@@ -28,9 +35,10 @@
 
 ## 品質ツール
 
-このリポジトリでは、Oxcを標準のlint/formatツールとして使う。
+このリポジトリでは、TypeScriptにはOxc、CSS/SCSSにはStylelintを使う。
 
-- lint: `oxlint`
+- code lint: `oxlint`
+- style lint: `stylelint`
 - format: `oxfmt`
 - test: `vitest`
 - DOM stub: `happy-dom`

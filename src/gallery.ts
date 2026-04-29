@@ -21,10 +21,10 @@ const projectCards = projects
     (project) => `
       <li class="project-card">
         <a href="${project.path}">
-          <span class="project-card__date">${project.date}</span>
+          <span class="project-date">${project.date}</span>
           <strong>${project.title}</strong>
-          <span class="project-card__name">${project.name}</span>
-          <span class="project-card__tags">${project.tags.join(" / ")}</span>
+          <span class="project-name">${project.name}</span>
+          <span class="project-tags">${project.tags.join(" / ")}</span>
         </a>
       </li>
     `,
@@ -33,11 +33,11 @@ const projectCards = projects
 
 app.innerHTML = `
   <section class="gallery">
-    <header class="gallery__header">
+    <header class="gallery-header">
       <p>Vite 8 Playground</p>
       <h1>Sketches</h1>
     </header>
-    <ul class="gallery__grid">
+    <ul class="gallery-grid">
       ${projectCards}
     </ul>
   </section>
