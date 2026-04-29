@@ -16,10 +16,14 @@ Codexに `skills/create-project/SKILL.md` を使うよう依頼してくださ�
 
 共通ライブラリの方針は [docs/shared-libraries.md](./docs/shared-libraries.md) を参照してください。
 
+git hookの方針は [docs/git-hooks.md](./docs/git-hooks.md) を参照してください。
+
 ## コマンド
 
 ```sh
+mise install
 pnpm install
+pnpm hook:install
 pnpm dev:gallery
 pnpm test
 pnpm --filter @projects/00000000-sample test

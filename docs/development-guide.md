@@ -9,6 +9,7 @@
 - Node.jsとpnpmの実行環境は `mise.toml` を基準に管理する。
 - 初回セットアップでは `mise install` を実行する。
 - 依存関係のインストールは `mise exec -- pnpm install` を利用する。
+- git hookを有効にする場合は、依存関係のインストール後に `pnpm hook:install` を実行する。
 - ターミナルで `mise activate` を済ませていれば `pnpm ...` だけでも実行できる。
 - AIエージェント、クラウド、CIでは、シェル初期化に依存しない `mise exec -- pnpm ...` を優先する。
 
@@ -23,6 +24,9 @@
 ## 日常的に使うコマンド
 
 - `pnpm dev:gallery`: project一覧のgalleryを起動する。
+- `pnpm hook:install`: hkのgit hookをこのリポジトリに設定する。
+- `pnpm hook:check`: hkで変更対象のlint/format checkを実行する。
+- `pnpm hook:fix`: hkで変更対象のlint/format fixを実行する。
 - `pnpm --filter @projects/<project-name> dev`: 個別projectを起動する。
 - `pnpm test`: すべてのprojectの `.spec.ts` を実行する。
 - `pnpm --filter @projects/<project-name> test`: 個別projectのテストだけを実行する。
@@ -40,8 +44,11 @@
 - code lint: `oxlint`
 - style lint: `stylelint`
 - format: `oxfmt`
+- git hook: `hk`
 - test: `vitest`
 - DOM stub: `happy-dom`
+
+git hookの詳しい方針は [docs/git-hooks.md](./git-hooks.md) を参照する。
 
 ## 検証方針
 
