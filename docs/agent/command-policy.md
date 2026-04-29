@@ -15,6 +15,11 @@
 - 依存関係のインストールは `mise exec -- pnpm install` を利用する。
 - git hookを有効にする場合は、依存関係のインストール後に `pnpm hook:install` を実行する。
 
+## 環境由来の失敗
+
+非TTY、sandbox、cache、networkなどが原因でコマンドが失敗した場合は、[環境由来の失敗からの復帰](./environment-recovery.md) を確認する。
+特に `pnpm install` のmodules purge確認は、`CI=true` や `--config.confirmModulesPurge=false` で自動突破しない。
+
 ## 禁止事項
 
 - `--store-dir` は使用しない。

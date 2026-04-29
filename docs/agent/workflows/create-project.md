@@ -15,7 +15,8 @@
 4. placeholderを置換する。
    - `__PROJECT_NAME__` -> `YYYYMMDD-slug`
    - `__PROJECT_TITLE__` -> ユーザーの依頼から作った人間向けtitle
-   - `package.json` のproject個別test commandも `projects/YYYYMMDD-slug/**/*.spec.ts` を指すことを確認する。
+   - `package.json` のproject個別test commandも `projects/YYYYMMDD-slug` を指すことを確認する。
+   - 具体ファイルだけを指定する場合は、`projects/YYYYMMDD-slug/src/main.spec.ts` のように明示する。
 5. `projects.manifest.json` に以下を追加する。
    - `name`: `YYYYMMDD-slug`
    - `title`: 人間向けtitle
@@ -27,6 +28,7 @@
    - `src/main.spec.ts` に最低限のspecを追加または維持する。
    - rootのVitestは `happy-dom` で動くため、DOM assertionも気軽に使う。
 7. 複数projectで使う処理は、project内に増やし続けず `packages/shared` への切り出しを検討する。
+   - `@packages/*` はsource aliasで解決するため、共通package用のworkspace dependencyは追加しない。
    - 詳しい方針は [共通ライブラリ方針](../../shared-libraries.md) を参照する。
 8. 実行できる場合は、`mise exec -- pnpm fmt`, `mise exec -- pnpm test`, `mise exec -- pnpm --filter @projects/YYYYMMDD-slug test`, `mise exec -- pnpm build` を実行する。
 

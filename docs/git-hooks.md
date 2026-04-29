@@ -36,6 +36,9 @@ hookは自動ではinstallしない。使う場合は明示的に設定する。
 pnpm hook:install
 ```
 
+初回実行では、hkのremote package取得とuser cache書き込みが発生する。
+エージェントやsandbox環境で失敗した場合は、[環境由来の失敗からの復帰](./agent/environment-recovery.md) を参照する。
+
 コピー直後の初期化では、 `init-playground` workflowがhookを有効にするか確認し、希望された場合だけ `pnpm hook:install` を実行する。
 
 ## 手動実行

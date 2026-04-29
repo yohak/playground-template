@@ -50,11 +50,7 @@ importers:
 
   packages/shared: {}
 
-  projects/00000000-sample:
-    dependencies:
-      '@packages/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
+  projects/00000000-sample: {}
 
 packages:
 

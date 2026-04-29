@@ -23,23 +23,19 @@
 
 公開用packageではないため、独立したbuildは持たせない。ViteとVitestがTypeScript sourceを直接読む。
 
-## 依存の追加
+## 利用方法
 
-共通packageを使うprojectの `package.json` にworkspace dependencyを追加する。
-
-```json
-{
-  "dependencies": {
-    "@packages/shared": "workspace:*"
-  }
-}
-```
+共通packageは、projectの `package.json` にworkspace dependencyを追加しない。
+`@packages/*` importはsource aliasとして解決し、ViteとVitestが `packages/*/src/index.ts` を直接読む。
 
 import例:
 
 ```ts
 import { clamp } from "@packages/shared";
 ```
+
+新しいprojectを作っただけなら、共通package用に `pnpm install` を実行する必要はない。
+Three.jsなど外部npm packageをprojectに追加する場合だけ、対象projectにdependencyを追加する。
 
 ## 避けること
 

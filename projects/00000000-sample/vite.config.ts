@@ -1,7 +1,9 @@
 import { defineConfig } from "vite";
 import { fileURLToPath, URL } from "node:url";
+import { packageSourceAlias } from "../../vite.aliases";
 
 export default defineConfig({
+  plugins: [packageSourceAlias()],
   base: "./",
   resolve: {
     alias: {

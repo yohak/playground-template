@@ -7,6 +7,7 @@
 - コマンドを実行する前に [command-policy.md](./command-policy.md) を読む。
 - 使うコマンドを探すときは [commands.md](./commands.md) を読む。
 - 完了前には [verification.md](./verification.md) を読む。
+- 非TTY、sandbox、cache、networkなど環境由来の失敗が出たら [environment-recovery.md](./environment-recovery.md) を読む。
 - 定型作業を行うときは [workflows/](./workflows/README.md) から該当するworkflowを読む。
 
 ## 人間も読む文書

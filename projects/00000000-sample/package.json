@@ -8,8 +8,5 @@
     "build": "vite build",
     "test": "pnpm --dir ../.. exec vitest run projects/00000000-sample",
     "test:watch": "pnpm --dir ../.. exec vitest projects/00000000-sample"
-  },
-  "dependencies": {
-    "@packages/shared": "workspace:*"
   }
 }

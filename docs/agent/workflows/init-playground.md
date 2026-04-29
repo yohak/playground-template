@@ -19,6 +19,8 @@
    - 削除する場合は `projects/00000000-sample` を削除し、`projects.manifest.json` を `{ "projects": [] }` にする。
 6. git hookを有効にするかユーザーに確認する。
    - 有効にする場合は `pnpm hook:install` を実行する。
+   - 初回はhkのremote package取得とuser cache書き込みが発生する。
+   - sandboxやnetwork制限で失敗した場合は、[環境由来の失敗からの復帰](../environment-recovery.md) を確認する。
    - 有効にしない場合は、後から `pnpm hook:install` で設定できることを伝える。
    - hookの詳しい方針は [Git hookの方針](../../git-hooks.md) を参照する。
 7. ユーザーが明示しない限り、git remote設定やcommit作成は行わない。

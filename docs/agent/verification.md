@@ -15,4 +15,4 @@
 - 変更内容に見合った検証が完了している。
 - 関連するREADME、workflow、templateの更新が必要なら反映されている。
 - 新しいprojectを追加した場合、`projects.manifest.json` とproject個別のtest scriptが更新されている。
-- 共通ライブラリを追加または変更した場合、利用するprojectの依存関係とテストが更新されている。
+- 共通ライブラリを追加または変更した場合、利用するprojectのimportとテストが更新されている。
