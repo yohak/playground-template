@@ -20,20 +20,23 @@
     "lint:styles:fix": "stylelint \"**/*.{css,scss}\" --fix",
     "fmt": "oxfmt --config oxfmt.config.ts .",
     "fmt:check": "oxfmt --config oxfmt.config.ts . --check",
-    "typecheck": "tsc --noEmit && pnpm --filter '@projects/*' exec tsc --noEmit && tsc --noEmit -p templates/vanilla/tsconfig.json"
+    "typecheck": "tsgo --noEmit && pnpm --filter '@projects/*' exec tsgo --noEmit && tsgo --noEmit -p templates/vanilla/tsconfig.json",
+    "typecheck:tsc": "tsc --noEmit && pnpm --filter '@projects/*' exec tsc --noEmit && tsc --noEmit -p templates/vanilla/tsconfig.json"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
+    "@typescript/native-preview": "7.0.0-dev.20260421.2",
     "happy-dom": "^18.0.0",
     "oxfmt": "^0.47.0",
     "oxlint": "^1.0.0",
+    "oxlint-tsgolint": "^0.22.1",
     "sass": "^1.90.0",
     "stylelint": "^16.0.0",
     "stylelint-config-recess-order": "^7.7.0",
     "stylelint-config-standard-scss": "^16.0.0",
     "stylelint-order": "^8.1.1",
     "stylelint-scss": "^7.0.0",
-    "typescript": "^5.8.0",
+    "typescript": "^6.0.3",
     "vite": "^8.0.0",
     "vitest": "^4.0.0"
   }

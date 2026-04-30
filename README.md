@@ -30,6 +30,7 @@ pnpm --filter @projects/00000000-sample test
 pnpm lint
 pnpm fmt:check
 pnpm typecheck
+pnpm typecheck:tsc
 pnpm build
 ```
 
@@ -37,9 +38,12 @@ pnpm build
 
 - Vite 8
 - pnpm workspace
-- Vanilla TypeScript
+- Vanilla TypeScript with TypeScript 7 native preview
 - Sass
 - Vitest with happy-dom
 - Oxlint and Oxfmt
+
+`pnpm typecheck` は TypeScript 7 native preview の `tsgo` で実行します。
+TS6/JavaScript実装で切り分ける場合は `pnpm typecheck:tsc` を使います。
 
 ReactとAstroは初期構成には含めていません。必要になったプロジェクトにだけ追加してください。

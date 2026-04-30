@@ -7,6 +7,9 @@ export default defineConfig({
     node: true,
   },
   ignorePatterns: ["dist/**", "node_modules/**"],
+  options: {
+    typeAware: true,
+  },
   plugins: ["eslint", "typescript", "unicorn", "oxc", "vitest"],
   rules: {
     "eslint/no-console": "warn",
