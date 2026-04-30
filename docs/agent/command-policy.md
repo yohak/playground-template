@@ -15,6 +15,14 @@
 - 依存関係のインストールは `mise exec -- pnpm install` を利用する。
 - git hookを有効にする場合は、依存関係のインストール後に `pnpm hook:install` を実行する。
 
+## pnpm storeに触る操作
+
+`pnpm install`, `pnpm add`, `pnpm up`, `pnpm remove` など、`node_modules` やpnpm storeに触る操作では、人間のターミナルと同じpnpm default storeを使う。
+Codexの通常sandboxではpnpmのdefault storeがリポジトリ配下の `.pnpm-store/` に変わることがあるため、これらの操作は最初から権限付きで実行する。
+
+repoやpnpm configに `store-dir` は設定しない。
+また、pnpmコマンドに `--store-dir` も付けない。
+
 ## 環境由来の失敗
 
 非TTY、sandbox、cache、networkなどが原因でコマンドが失敗した場合は、[環境由来の失敗からの復帰](./environment-recovery.md) を確認する。

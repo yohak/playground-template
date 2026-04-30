@@ -12,10 +12,23 @@ Workflowは、このリポジトリの構造や運用に強く依存する作業
 
 ## 使い方
 
-エージェントに定型作業を依頼するときは、該当するworkflowを読むように明示する。
+エージェントは、ユーザーがworkflow名を明示しなくても、自然言語の依頼から該当するworkflowを選ぶ。
 
 - [init-playground.md](./init-playground.md): コピー直後のリポジトリを初期化する。
 - [create-project.md](./create-project.md): 新しいplayground projectを追加する。
+
+## 依頼例
+
+- 「リポジトリを初期化したい」
+- 「このテンプレートを新しいリポジトリとして使い始めたい」
+- 「コピー直後のセットアップをしたい」
+  - [init-playground.md](./init-playground.md) を読む。
+- 「プロジェクトを新規で作りたい」
+- 「新しいスケッチを追加したい」
+- 「projects配下に追加したい」
+  - [create-project.md](./create-project.md) を読む。
+
+「新しいプロジェクト」が、playground内のproject追加ではなく別リポジトリの初期化を指す可能性がある場合は、ユーザーに確認する。
 
 ## 追加方針
 

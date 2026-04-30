@@ -4,9 +4,18 @@
 
 ## セットアップ
 
+- `git init`: `.git` がないコピー直後のリポジトリをgit repositoryとして初期化する。
 - `mise install`: `mise.toml` に従ってNode.jsとpnpmを用意する。
 - `pnpm install`: 依存関係をインストールする。
 - `pnpm hook:install`: hkのgit hookをこのリポジトリに設定する。
+
+## 依存関係の変更
+
+- `pnpm add <package> --filter @projects/<project-name>`: projectにnpm packageを追加する。
+- `pnpm up <package> --filter @projects/<project-name>`: projectのnpm packageを更新する。
+- `pnpm remove <package> --filter @projects/<project-name>`: projectからnpm packageを削除する。
+
+Codexで実行する場合は、pnpm storeに触るため [command-policy.md](./command-policy.md) の `pnpm storeに触る操作` を確認する。
 
 ## 日常的に使うコマンド
 

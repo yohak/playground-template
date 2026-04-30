@@ -3,6 +3,34 @@
 この文書は、エージェント、非TTY、sandbox環境でだけ露出しやすい失敗を扱う。
 通常手順ではなく、コマンドが環境制約で失敗したときの復帰手順として読む。
 
+## pnpmのstore location mismatchが出る
+
+この問題はpnpm特有のstore解決とCodex sandboxの組み合わせで起きる。
+repo設定の不備として扱わず、Codexでpnpm storeに触る操作を実行するときの運用問題として扱う。
+
+症状:
+
+```text
+ERR_PNPM_UNEXPECTED_STORE
+```
+
+原因:
+
+既存の `node_modules` が参照しているpnpm storeと、現在の実行環境でpnpmが使おうとしているstoreが一致していない。
+pnpmは通常、インストール対象と同じボリューム上にstoreを置こうとする。
+人間のターミナルでは `/Volumes/DATA/.pnpm-store/v10` のようなボリューム直下のstoreを使えても、Codexの通常sandboxでは書き込み可能範囲の影響でリポジトリ配下の `.pnpm-store/` がdefault storeになることがある。
+
+この状態で `pnpm install`, `pnpm add`, `pnpm up`, `pnpm remove` などを実行すると、既存の `node_modules/.modules.yaml` が記録しているstoreと、pnpmが今回使おうとするstoreがずれて失敗する。
+
+対応:
+
+- Codexでpnpm storeに触る操作は、通常sandboxで試さず最初から権限付きで実行する。
+- repoに `.npmrc` を追加して `store-dir` を固定しない。
+- pnpmコマンドに `--store-dir` を付けない。
+- `CI=true` や `--config.confirmModulesPurge=false` で別の問題として突破しない。
+- リポジトリ配下に生成された `.pnpm-store/` は成果物として扱わず、発見したらユーザーに共有する。
+- `.pnpm-store/` は `.gitignore` に追加しない。誤生成を `git status` で検知できる状態にしておく。
+
 ## `pnpm install` がmodules purge確認で止まる
 
 症状:
