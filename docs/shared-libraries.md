@@ -34,6 +34,8 @@ import例:
 import { clamp } from "@packages/shared";
 ```
 
+import pathの詳しい方針は [import alias 方針](./import-aliases.md) を参照する。
+
 新しいprojectを作っただけなら、共通package用に `pnpm install` を実行する必要はない。
 Three.jsなど外部npm packageをprojectに追加する場合だけ、対象projectにdependencyを追加する。
 

@@ -1,7 +1,2 @@
-export function clamp(value: number, min: number, max: number): number {
-  return Math.min(Math.max(value, min), max);
-}
-
-export function formatSketchTitle(title: string): string {
-  return `Sketch: ${title}`;
-}
+export { clamp } from "#/math.ts";
+export { formatSketchTitle } from "#/title.ts";

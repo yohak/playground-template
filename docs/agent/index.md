@@ -9,6 +9,7 @@
 - 完了前には [verification.md](./verification.md) を読む。
 - 非TTY、sandbox、cache、networkなど環境由来の失敗が出たら [environment-recovery.md](./environment-recovery.md) を読む。
 - 定型作業を行うときは [workflows/](./workflows/README.md) から該当するworkflowを読む。
+- import pathやalias設定を確認・変更するときは [import alias 方針](../import-aliases.md) を読む。
 
 ## 自然言語の依頼から選ぶworkflow
 
@@ -27,6 +28,7 @@
 
 - [Git hookの方針](../git-hooks.md)
 - [共通ライブラリ方針](../shared-libraries.md)
+- [import alias 方針](../import-aliases.md)
 
 ## 追加方針
 

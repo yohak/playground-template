@@ -30,6 +30,7 @@
 7. 複数projectで使う処理は、project内に増やし続けず `packages/shared` への切り出しを検討する。
    - `@packages/*` はsource aliasで解決するため、共通package用のworkspace dependencyは追加しない。
    - 詳しい方針は [共通ライブラリ方針](../../shared-libraries.md) を参照する。
+   - import pathの書き方は [import alias 方針](../../import-aliases.md) を参照する。
 8. 実行できる場合は、`mise exec -- pnpm fmt`, `mise exec -- pnpm test`, `mise exec -- pnpm --filter @projects/YYYYMMDD-slug test`, `mise exec -- pnpm build` を実行する。
 
 ## Frameworkメモ
