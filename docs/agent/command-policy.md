@@ -18,10 +18,18 @@
 ## pnpm storeに触る操作
 
 `pnpm install`, `pnpm add`, `pnpm up`, `pnpm remove` など、`node_modules` やpnpm storeに触る操作では、人間のターミナルと同じpnpm default storeを使う。
-Codexの通常sandboxではpnpmのdefault storeがリポジトリ配下の `.pnpm-store/` に変わることがあるため、これらの操作は最初から権限付きで実行する。
+Codexの通常sandboxではpnpmのdefault storeがリポジトリ配下の `.pnpm-store/` に変わることがあるため、これらの操作は `store-dir` で回避せず、最初から人間に権限を要求し、承認後に実行する。
 
-repoやpnpm configに `store-dir` は設定しない。
-また、pnpmコマンドに `--store-dir` も付けない。
+`store-dir` は使用しない。
+`--store-dir`, `pnpm config set store-dir`, `.npmrc` の `store-dir` 設定、sandbox内・リポジトリ配下・`/tmp` への一時store作成も禁止する。
+
+## ロックファイルの扱い
+
+`pnpm-lock.yaml` などのロックファイルは、依存関係管理コマンドが更新する生成物として扱う。
+AIエージェントはロックファイルを手で編集しない。
+
+ロックファイルに差分が必要な場合は、依存関係の変更内容に対応する `mise exec -- pnpm install`, `mise exec -- pnpm add ...`, `mise exec -- pnpm up ...`, `mise exec -- pnpm remove ...` などのコマンドで再生成する。
+依存関係を変更していないのにロックファイル差分が出た場合は、原因を確認し、必要性を説明できない差分は含めない。
 
 ## 環境由来の失敗
 
@@ -31,6 +39,8 @@ repoやpnpm configに `store-dir` は設定しない。
 ## 禁止事項
 
 - `--store-dir` は使用しない。
+- `pnpm config set store-dir` や `.npmrc` の `store-dir` 設定を使用しない。
 - `CI=true` は原則使用しない。
+- ロックファイルを手で編集しない。
 
 CIキャッシュ、権限問題、CI環境の再現など明確な必要がある場合だけ、理由を説明して事前に相談する。
