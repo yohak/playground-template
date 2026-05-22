@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter '@projects/*' run build",
+    "build": "pnpm run clean:dist && pnpm --filter '@projects/*' run build",
+    "clean:dist": "node scripts/clean-dist.mjs",
     "hook:check": "mise x -- hk check",
     "hook:fix": "mise x -- hk fix",
     "hook:install": "mise x -- hk install --mise",

@@ -16,6 +16,8 @@
    - `__PROJECT_NAME__` -> `YYYYMMDD-slug`
    - `__PROJECT_TITLE__` -> ユーザーの依頼から作った人間向けtitle
    - `package.json` のproject個別test commandも `projects/YYYYMMDD-slug` を指すことを確認する。
+   - distへ書き出すprojectは `scripts.build` を `vite build` にする。
+   - distへ書き出さないprojectは `scripts.build` を `node -e 0` にする。
    - 具体ファイルだけを指定する場合は、`projects/YYYYMMDD-slug/src/main.spec.ts` のように明示する。
 5. テストは軽く、スケッチの近くに置く。
    - `.spec.ts` を優先する。

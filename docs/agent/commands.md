@@ -29,7 +29,8 @@ Codexで実行する場合は、pnpm storeに触るため [command-policy.md](./
 - `pnpm fmt:check`: Oxfmtの整形確認を実行する。
 - `pnpm typecheck`: TypeScript 7 native previewの`tsgo`で型チェックを実行する。
 - `pnpm typecheck:tsc`: TS6/JavaScript実装の`tsc`で型チェックを実行する。
-- `pnpm build`: すべてのprojectをbuildする。
+- `pnpm clean:dist`: rootの `dist` を削除する。
+- `pnpm build`: `dist` を削除してから、すべてのprojectの `build` scriptを実行する。
 
 ## Git hook
 

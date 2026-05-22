@@ -14,6 +14,8 @@ Codexに `docs/agent/workflows/create-project.md` を読むよう依頼してく
 
 新しいスケッチは `templates/vanilla` から `projects/YYYYMMDD-slug` へコピーされます。build結果は `dist/projects/YYYYMMDD-slug/` に出力されます。
 
+rootの `pnpm build` は先に `dist` を削除してから、すべての `projects/*` の `build` scriptを実行します。distへ書き出すかどうかは、各projectの `package.json` の `scripts.build` で管理します。
+
 共通ライブラリの方針は [docs/shared-libraries.md](./docs/shared-libraries.md) を参照してください。
 
 git hookの方針は [docs/git-hooks.md](./docs/git-hooks.md) を参照してください。
@@ -31,6 +33,7 @@ pnpm lint
 pnpm fmt:check
 pnpm typecheck
 pnpm typecheck:tsc
+pnpm clean:dist
 pnpm build
 ```
 

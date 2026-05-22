@@ -80,10 +80,10 @@ No projects matched the filters
 
 原因:
 
-sample projectを削除し、まだprojectがない状態で `pnpm --filter '@projects/*' run build` が実行されている。
+sample projectを削除し、まだprojectがない状態で rootの `pnpm build` から `pnpm --filter '@projects/*' run build` が実行されている。
 
 対応:
 
 - exit codeが0なら失敗ではない。
-- 初期化直後でprojectがない場合の確認として許容する。
+- 初期化直後でprojectがない場合の確認として許容する。この場合、先に `dist` が削除されたまま残らないことがある。
 - exit codeが非0の場合は、別のbuild失敗として調査する。
