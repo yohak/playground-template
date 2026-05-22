@@ -19,7 +19,6 @@ Codexで実行する場合は、pnpm storeに触るため [command-policy.md](./
 
 ## 日常的に使うコマンド
 
-- `pnpm dev:gallery`: project一覧のgalleryを起動する。
 - `pnpm --filter @projects/<project-name> dev`: 個別projectを起動する。
 - `pnpm test`: すべてのprojectの `.spec.ts` を実行する。
 - `pnpm --filter @projects/<project-name> test`: 個別projectのテストだけを実行する。
@@ -30,7 +29,7 @@ Codexで実行する場合は、pnpm storeに触るため [command-policy.md](./
 - `pnpm fmt:check`: Oxfmtの整形確認を実行する。
 - `pnpm typecheck`: TypeScript 7 native previewの`tsgo`で型チェックを実行する。
 - `pnpm typecheck:tsc`: TS6/JavaScript実装の`tsc`で型チェックを実行する。
-- `pnpm build`: galleryとすべてのprojectをbuildする。
+- `pnpm build`: すべてのprojectをbuildする。
 
 ## Git hook
 

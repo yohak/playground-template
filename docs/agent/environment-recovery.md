@@ -85,5 +85,5 @@ sample projectを削除し、まだprojectがない状態で `pnpm --filter '@pr
 対応:
 
 - exit codeが0なら失敗ではない。
-- gallery buildが成功していれば、初期化直後の確認として許容する。
+- 初期化直後でprojectがない場合の確認として許容する。
 - exit codeが非0の場合は、別のbuild失敗として調査する。

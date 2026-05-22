@@ -41,6 +41,6 @@ Three.jsなど外部npm packageをprojectに追加する場合だけ、対象pro
 
 ## 避けること
 
-- gallery用の `src` に共通コードを置かない。
+- root直下に共通コードを置かない。
 - 最初から細かくpackageを分けすぎない。
 - 1つのprojectでしか使っていない処理を早すぎる段階で共通化しない。

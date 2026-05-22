@@ -6,7 +6,7 @@
 
 ## 手順
 
-1. `package.json`, `README.md`, `projects.manifest.json`, `projects/00000000-sample` を確認する。
+1. `package.json`, `README.md`, `projects/00000000-sample` を確認する。
 2. リポジトリディレクトリからplayground名が明らかでない場合は、ユーザーに確認する。
 3. root `package.json` を更新する。
    - `name`: playground名をslug化したもの
@@ -15,8 +15,7 @@
    - titleは新しいplayground名に合わせる。
    - project作成、test、buildの簡潔な使い方は残す。
 5. `projects/00000000-sample` を残すか削除するかをユーザーに確認する。
-   - 残す場合はmanifest entryを維持する。
-   - 削除する場合は `projects/00000000-sample` を削除し、`projects.manifest.json` を `{ "projects": [] }` にする。
+   - 削除する場合は `projects/00000000-sample` を削除する。
 6. git repositoryを初期化する。
    - `.git` がなければ `git init` を実行する。
    - すでに `.git` があれば何もしない。

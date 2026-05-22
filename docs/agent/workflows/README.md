@@ -8,7 +8,7 @@ Skillは、Codexにインストールして複数のリポジトリで再利用�
 
 Workflowは、このリポジトリの構造や運用に強く依存する作業手順として扱う。
 
-このテンプレートの初期化やproject追加は、`templates/vanilla`、`projects.manifest.json`、`pnpm-workspace.yaml` などの構造に依存する。そのため、インストール可能なSkillではなく、このリポジトリ内のworkflowとして管理する。
+このテンプレートの初期化やproject追加は、`templates/vanilla`、`projects/*`、`pnpm-workspace.yaml` などの構造に依存する。そのため、インストール可能なSkillではなく、このリポジトリ内のworkflowとして管理する。
 
 ## 使い方
 

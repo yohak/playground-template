@@ -19,12 +19,10 @@
     }
   },
   "include": [
-    "src",
     "packages/*/src",
     "oxfmt.config.ts",
     "oxlint.config.ts",
     "stylelint.config.ts",
-    "vite.config.ts",
     "vitest.config.ts"
   ]
 }
